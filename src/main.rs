@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 /**
  * Otherspace CLI
  *
@@ -7,6 +6,8 @@ use std::collections::HashMap;
  * Otherspace, OMORI oyununu www ile başlayan klasörleri yöneterek mod çakışması olmadan yan modları oynamanıza olanak tanır.
  *
  */
+
+use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::Path;
@@ -187,7 +188,12 @@ fn main() {
             }
         }
     }
-    let omori_directory = arg_map.get(ARG_OMORI_PATH).map(String::as_str).unwrap_or("");
+    // let empty_string = String::new();
+    // let empty_string_as_str = empty_string.as_str();
+    let current_path = env::current_dir().map(|path_buf| path_buf.to_string_lossy().into_owned()).unwrap_or_default();
+    let omori_directory = arg_map.get(ARG_OMORI_PATH).map(String::as_str).unwrap_or(current_path.as_str());
+
+    // let omori_directory = arg_map.get(ARG_OMORI_PATH).map(String::as_str).unwrap_or(env::current_dir().map(String::as_str).unwrap_or(default));
     if omori_directory.is_empty() {
         println!("No directory specified. Use --directory <path> to specify the OMORI directory.");
         print_help_no_cmd();
